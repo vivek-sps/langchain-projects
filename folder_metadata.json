@@ -1,12 +1,12 @@
 {
-  "folder_path": "/home/user/Desktop",
-  "last_sync": "Tue Aug 26 10:33:13 2025",
+  "folder_path": "/app/pdf_documents",
+  "last_sync": "Tue Aug 26 05:59:48 2025",
   "files": {
     "Vivek Sharma Python Developer (Django).pdf": {
-      "path": "/home/user/Desktop/Vivek Sharma Python Developer (Django).pdf",
+      "path": "/app/pdf_documents/Vivek Sharma Python Developer (Django).pdf",
       "size": 103289,
-      "modified": "Fri Jan 17 17:39:17 2025",
-      "modified_timestamp": 1737115757.839371,
+      "modified": "Tue Aug 26 05:56:31 2025",
+      "modified_timestamp": 1756187791.3585374,
       "indexed": true,
       "chunk_count": 11
     }

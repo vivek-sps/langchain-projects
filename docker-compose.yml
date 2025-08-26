@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  docutalker:
+    build: .
+    container_name: docutalker-app
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - INDEX_NAME=${INDEX_NAME:-default-index}
+    volumes:
+      # Mount PDF documents folder (read-write for uploads)
+      - ./pdf_documents:/app/pdf_documents
+      # Mount Chroma database for persistence
+      - ./chroma_db:/app/chroma_db
+      # Mount metadata for persistence
+      - ./folder_metadata.json:/app/folder_metadata.json
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - docutalker-network
+
+networks:
+  docutalker-network:
+    driver: bridge

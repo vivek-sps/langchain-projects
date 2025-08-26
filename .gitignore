@@ -2,7 +2,6 @@
 chroma_db/
 
 # Environment variables
-.env
 
 # Python
 __pycache__/
@@ -30,7 +29,6 @@ wheels/
 .streamlit/
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -45,3 +43,5 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+config.bat
+node_modules

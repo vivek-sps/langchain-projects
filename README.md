@@ -11,6 +11,14 @@ A Streamlit-based document Q&A application that automatically processes PDF file
 - **Manual Sync**: Click sync button to process folder changes
 - **File Management**: View, re-index, and remove files from the index
 
+### 📤 **File Upload System**
+
+- **Simple File Browser**: Easy file selection interface
+- **Multiple File Support**: Upload multiple PDFs at once
+- **File Validation**: Automatic size and format validation (100MB limit)
+- **Progress Tracking**: Real-time upload progress and status
+- **Duplicate Detection**: Prevents overwriting existing files
+
 ### 🔍 **Advanced Q&A**
 
 - **Natural Language Queries**: Ask questions in plain English
@@ -65,7 +73,8 @@ If you're upgrading from a Pinecone version:
 
 ### **Prerequisites**
 
-- Python 3.8+
+- Python 3.8+ (for local development)
+- Docker and Docker Compose (for containerized deployment)
 - OpenAI API key
 - No cloud vector database required (uses local Chroma)
 
@@ -80,27 +89,130 @@ INDEX_NAME=your_collection_name
 
 ### **Installation**
 
+#### **Option 1: Local Development**
+
 ```bash
 pip install -r requirements.txt
 ```
 
+#### **Option 2: Docker Deployment (Recommended)**
+
+```bash
+# Copy environment template
+cp env.example .env
+
+# Edit .env file with your OpenAI API key
+nano .env
+
+# Run deployment script
+./deploy.sh
+```
+
 ### **Running the Application**
+
+#### **Local Development**
 
 ```bash
 streamlit run chat.py
 ```
 
+#### **Docker Deployment**
+
+```bash
+# Start the application
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop the application
+docker-compose down
+```
+
+## 🐳 Docker Deployment
+
+### **Quick Start**
+
+1. **Clone and navigate to the project:**
+
+   ```bash
+   cd docuTalker-streamlit
+   ```
+
+2. **Set up environment:**
+
+   ```bash
+   cp env.example .env
+   # Edit .env with your OpenAI API key
+   ```
+
+3. **Deploy with Docker:**
+
+   ```bash
+   ./deploy.sh
+   ```
+
+4. **Access the application:**
+   - Open http://localhost:8501 in your browser
+
+### **Docker Features**
+
+- **Persistent Storage**: Chroma database and metadata persist across container restarts
+- **Volume Mounting**: PDF documents folder is mounted for easy file management
+- **Health Checks**: Automatic health monitoring
+- **Non-root User**: Secure container execution
+- **Environment Variables**: Easy configuration management
+
+### **Docker Commands**
+
+```bash
+# Build and start
+docker-compose up --build -d
+
+# View logs
+docker-compose logs -f
+
+# Stop application
+docker-compose down
+
+# Restart application
+docker-compose restart
+
+# Update application
+docker-compose up --build -d
+
+# View container status
+docker-compose ps
+```
+
+### **Volume Management**
+
+- **PDF Documents**: Place files in `./pdf_documents/` folder (mounted to `/app/pdf_documents` in container)
+- **Chroma Database**: Stored in `./chroma_db/` folder (persistent across container restarts)
+- **Metadata**: Stored in `./folder_metadata.json` (persistent across container restarts)
+
+### **Docker Folder Structure**
+
+```
+docuTalker-streamlit/
+├── pdf_documents/          # Place your PDF files here
+├── chroma_db/              # Chroma database (auto-created)
+├── folder_metadata.json    # File tracking (auto-created)
+└── ... (other files)
+```
+
 ## 📖 Usage Guide
 
-### **1. Configure Folder**
+### **1. Upload Documents (Recommended)**
 
-1. Navigate to the "Your Data" page
-2. Enter the path to your PDF folder
-3. Click "Save" to store the configuration
+1. Use the **File Upload** section in the sidebar
+2. Click "Browse files" to select PDF files
+3. Files are automatically validated and uploaded
+4. Use the "Sync Folder" button to process uploaded files
 
 ### **2. Sync Documents**
 
-1. Click the "🔄 Sync Folder" button
+1. Click the "🔄 Sync Folder" button in the sidebar
 2. Monitor progress as files are processed
 3. View results and any error messages
 
@@ -127,6 +239,11 @@ docuTalker-streamlit/
 ├── migrate_to_chroma.py       # Migration helper script
 ├── folder_metadata.json       # File tracking metadata
 ├── chroma_db/                 # Local Chroma vector database
+├── Dockerfile                 # Docker container configuration
+├── docker-compose.yml         # Docker Compose configuration
+├── deploy.sh                  # Deployment script
+├── env.example                # Environment variables template
+├── .dockerignore              # Docker build exclusions
 ├── pages/
 │   ├── 01_your_data.py        # Folder management
 │   └── 02_youtube_data.py     # YouTube processing
