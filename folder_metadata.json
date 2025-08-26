@@ -1,14 +1,406 @@
 {
-  "folder_path": "/home/user/Desktop",
-  "last_sync": "Tue Aug 26 10:33:13 2025",
+  "folder_path": "/home/user/Downloads",
+  "last_sync": "Mon Aug 25 19:02:29 2025",
   "files": {
     "Vivek Sharma Python Developer (Django).pdf": {
-      "path": "/home/user/Desktop/Vivek Sharma Python Developer (Django).pdf",
+      "path": "/home/user/Downloads/Vivek Sharma Python Developer (Django).pdf",
       "size": 103289,
       "modified": "Fri Jan 17 17:39:17 2025",
       "modified_timestamp": 1737115757.839371,
       "indexed": true,
       "chunk_count": 11
+    },
+    "BHDC Structure.pdf": {
+      "path": "/home/user/Downloads/BHDC Structure.pdf",
+      "size": 63798,
+      "modified": "Thu May  8 13:32:04 2025",
+      "modified_timestamp": 1746691324.8184412,
+      "indexed": true,
+      "chunk_count": 4
+    },
+    "JNUM_Project_Summary.pdf": {
+      "path": "/home/user/Downloads/JNUM_Project_Summary.pdf",
+      "size": 2881,
+      "modified": "Fri May 16 16:10:56 2025",
+      "modified_timestamp": 1747392056.5870667,
+      "indexed": true,
+      "chunk_count": 4
+    },
+    "Indent module summary.pdf": {
+      "path": "/home/user/Downloads/Indent module summary.pdf",
+      "size": 134182,
+      "modified": "Thu May  8 18:14:17 2025",
+      "modified_timestamp": 1746708257.8722997,
+      "indexed": true,
+      "chunk_count": 12
+    },
+    "Indent module summary (2).pdf": {
+      "path": "/home/user/Downloads/Indent module summary (2).pdf",
+      "size": 139172,
+      "modified": "Fri May  9 15:43:09 2025",
+      "modified_timestamp": 1746785589.6462357,
+      "indexed": true,
+      "chunk_count": 14
+    },
+    "Mockup_.pdf": {
+      "path": "/home/user/Downloads/Mockup_.pdf",
+      "size": 267595,
+      "modified": "Thu Jun 12 14:43:51 2025",
+      "modified_timestamp": 1749719631.1083982,
+      "indexed": true,
+      "chunk_count": 8
+    },
+    "Vivek Sharma-Payslip - May-2025.pdf": {
+      "path": "/home/user/Downloads/Vivek Sharma-Payslip - May-2025.pdf",
+      "size": 6753,
+      "modified": "Mon Aug 25 12:00:41 2025",
+      "modified_timestamp": 1756103441.061423,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "Candidate Information Form_Vivek Sharma.pdf": {
+      "path": "/home/user/Downloads/Candidate Information Form_Vivek Sharma.pdf",
+      "size": 235625,
+      "modified": "Wed Aug 13 16:58:36 2025",
+      "modified_timestamp": 1755084516.0244267,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "BHDC Structure (1).pdf": {
+      "path": "/home/user/Downloads/BHDC Structure (1).pdf",
+      "size": 45619,
+      "modified": "Thu May  8 13:33:21 2025",
+      "modified_timestamp": 1746691401.6697562,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "dhanvantri medical store_1.pdf": {
+      "path": "/home/user/Downloads/dhanvantri medical store_1.pdf",
+      "size": 32042153,
+      "modified": "Thu May  8 12:16:05 2025",
+      "modified_timestamp": 1746686765.8384488,
+      "indexed": true,
+      "chunk_count": 3
+    },
+    "AA0612210204405R15122021.pdf": {
+      "path": "/home/user/Downloads/AA0612210204405R15122021.pdf",
+      "size": 2197,
+      "modified": "Mon Nov 25 10:22:17 2024",
+      "modified_timestamp": 1732510337.2048888,
+      "indexed": true,
+      "chunk_count": 1
+    },
+    "SP_Letter Of Appointment_Vivek Sharma (1).pdf": {
+      "path": "/home/user/Downloads/SP_Letter Of Appointment_Vivek Sharma (1).pdf",
+      "size": 546411,
+      "modified": "Mon Jul 29 14:08:30 2024",
+      "modified_timestamp": 1722242310.6014466,
+      "indexed": true,
+      "chunk_count": 37
+    },
+    "FRD Admin Panel V1.0 (1) 1.pdf": {
+      "path": "/home/user/Downloads/FRD Admin Panel V1.0 (1) 1.pdf",
+      "size": 306994,
+      "modified": "Thu Jul 10 18:32:00 2025",
+      "modified_timestamp": 1752152520.3094618,
+      "indexed": true,
+      "chunk_count": 39
+    },
+    "domicile.pdf": {
+      "path": "/home/user/Downloads/domicile.pdf",
+      "size": 70096,
+      "modified": "Mon Nov 25 10:47:51 2024",
+      "modified_timestamp": 1732511871.8495607,
+      "indexed": true,
+      "chunk_count": 5
+    },
+    "Sample report formats.pdf": {
+      "path": "/home/user/Downloads/Sample report formats.pdf",
+      "size": 159569,
+      "modified": "Mon Jun 30 18:25:39 2025",
+      "modified_timestamp": 1751288139.2128482,
+      "indexed": true,
+      "chunk_count": 23
+    },
+    "MidTerm 4th sem(1) vivek.pdf": {
+      "path": "/home/user/Downloads/MidTerm 4th sem(1) vivek.pdf",
+      "size": 546608,
+      "modified": "Fri Jul 25 21:43:29 2025",
+      "modified_timestamp": 1753460009.7506273,
+      "indexed": true,
+      "chunk_count": 23
+    },
+    "vivek_portfolio23.pdf": {
+      "path": "/home/user/Downloads/vivek_portfolio23.pdf",
+      "size": 128629,
+      "modified": "Mon Sep  9 18:04:14 2024",
+      "modified_timestamp": 1725885254.5294578,
+      "indexed": true,
+      "chunk_count": 5
+    },
+    "Fm16_Vivek_LXIPS1900F.pdf": {
+      "path": "/home/user/Downloads/Fm16_Vivek_LXIPS1900F.pdf",
+      "size": 88559,
+      "modified": "Tue Jun 10 12:28:18 2025",
+      "modified_timestamp": 1749538698.1585248,
+      "indexed": true,
+      "chunk_count": 15
+    },
+    "PROJECT APP JNUM 1.pdf": {
+      "path": "/home/user/Downloads/PROJECT APP JNUM 1.pdf",
+      "size": 112189,
+      "modified": "Thu May 15 10:32:31 2025",
+      "modified_timestamp": 1747285351.52954,
+      "indexed": true,
+      "chunk_count": 8
+    },
+    "Agentic_AI_Workflow_POC.pdf": {
+      "path": "/home/user/Downloads/Agentic_AI_Workflow_POC.pdf",
+      "size": 923503,
+      "modified": "Wed Aug 20 10:37:01 2025",
+      "modified_timestamp": 1755666421.361424,
+      "indexed": true,
+      "chunk_count": 5
+    },
+    "Streamlined AI-Powered Radiology Report Generation - Impleme.pdf": {
+      "path": "/home/user/Downloads/Streamlined AI-Powered Radiology Report Generation - Impleme.pdf",
+      "size": 4020846,
+      "modified": "Fri Jul 11 19:19:41 2025",
+      "modified_timestamp": 1752241781.587303,
+      "indexed": true,
+      "chunk_count": 18
+    },
+    "dhanvantri medical store_2_1.pdf": {
+      "path": "/home/user/Downloads/dhanvantri medical store_2_1.pdf",
+      "size": 23781867,
+      "modified": "Thu May  8 12:21:37 2025",
+      "modified_timestamp": 1746687097.0440626,
+      "indexed": true,
+      "chunk_count": 15
+    },
+    "FIDDOC.pdf": {
+      "path": "/home/user/Downloads/FIDDOC.pdf",
+      "size": 1043012,
+      "modified": "Mon Jun  9 10:47:12 2025",
+      "modified_timestamp": 1749446232.102328,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "BHDC_Medical_Store_Challenges (1).pdf": {
+      "path": "/home/user/Downloads/BHDC_Medical_Store_Challenges (1).pdf",
+      "size": 128336,
+      "modified": "Fri May  9 16:54:32 2025",
+      "modified_timestamp": 1746789872.8856874,
+      "indexed": true,
+      "chunk_count": 6
+    },
+    "Signed_SP_Letter Of Appointment_Vivek Sharma.pdf": {
+      "path": "/home/user/Downloads/Signed_SP_Letter Of Appointment_Vivek Sharma.pdf",
+      "size": 587729,
+      "modified": "Mon Jul 29 14:10:47 2024",
+      "modified_timestamp": 1722242447.2089922,
+      "indexed": true,
+      "chunk_count": 37
+    },
+    "SP_Letter Of Appointment_Vivek Sharma.pdf": {
+      "path": "/home/user/Downloads/SP_Letter Of Appointment_Vivek Sharma.pdf",
+      "size": 412877,
+      "modified": "Mon Jul 29 14:03:29 2024",
+      "modified_timestamp": 1722242009.285356,
+      "indexed": true,
+      "chunk_count": 37
+    },
+    "Hitomi Connect.pdf": {
+      "path": "/home/user/Downloads/Hitomi Connect.pdf",
+      "size": 155275,
+      "modified": "Mon Jul 14 16:32:42 2025",
+      "modified_timestamp": 1752490962.3468316,
+      "indexed": true,
+      "chunk_count": 4
+    },
+    "Indent module summary (1).pdf": {
+      "path": "/home/user/Downloads/Indent module summary (1).pdf",
+      "size": 134182,
+      "modified": "Fri May  9 11:51:14 2025",
+      "modified_timestamp": 1746771674.1454961,
+      "indexed": true,
+      "chunk_count": 12
+    },
+    "Invoice-ILAOTVAZ-0001.pdf": {
+      "path": "/home/user/Downloads/Invoice-ILAOTVAZ-0001.pdf",
+      "size": 308863,
+      "modified": "Thu Jul 31 17:24:52 2025",
+      "modified_timestamp": 1753962892.4639466,
+      "indexed": true,
+      "chunk_count": 1
+    },
+    "Vivek_Sr.BlockchainSoftwareEngineer.docx.pdf": {
+      "path": "/home/user/Downloads/Vivek_Sr.BlockchainSoftwareEngineer.docx.pdf",
+      "size": 72925,
+      "modified": "Mon Oct 28 17:27:13 2024",
+      "modified_timestamp": 1730116633.9332857,
+      "indexed": true,
+      "chunk_count": 9
+    },
+    "zenorainvoice.pdf": {
+      "path": "/home/user/Downloads/zenorainvoice.pdf",
+      "size": 53348,
+      "modified": "Wed Dec  4 16:09:19 2024",
+      "modified_timestamp": 1733308759.8011777,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "Vivek_DataBricks_Sr.SoftwareEngineer.docx.pdf": {
+      "path": "/home/user/Downloads/Vivek_DataBricks_Sr.SoftwareEngineer.docx.pdf",
+      "size": 75030,
+      "modified": "Wed Nov 13 13:27:58 2024",
+      "modified_timestamp": 1731484678.2127352,
+      "indexed": true,
+      "chunk_count": 10
+    },
+    "medical store module summary.pdf": {
+      "path": "/home/user/Downloads/medical store module summary.pdf",
+      "size": 149455,
+      "modified": "Fri May  9 15:40:24 2025",
+      "modified_timestamp": 1746785424.7901776,
+      "indexed": true,
+      "chunk_count": 15
+    },
+    "Vivek Sharma - Scrapping profile.pdf": {
+      "path": "/home/user/Downloads/Vivek Sharma - Scrapping profile.pdf",
+      "size": 191765,
+      "modified": "Fri Jul 25 22:20:39 2025",
+      "modified_timestamp": 1753462239.5670655,
+      "indexed": true,
+      "chunk_count": 4
+    },
+    "SP Template Vivek.pdf": {
+      "path": "/home/user/Downloads/SP Template Vivek.pdf",
+      "size": 73074,
+      "modified": "Mon Sep  9 18:59:11 2024",
+      "modified_timestamp": 1725888551.1735656,
+      "indexed": true,
+      "chunk_count": 9
+    },
+    "Vivek_Sharma_SP.pdf": {
+      "path": "/home/user/Downloads/Vivek_Sharma_SP.pdf",
+      "size": 318289,
+      "modified": "Wed Jun  4 16:21:23 2025",
+      "modified_timestamp": 1749034283.0142643,
+      "indexed": true,
+      "chunk_count": 13
+    },
+    "FRD - Document Queue Management System V1.0 (1) 1.pdf": {
+      "path": "/home/user/Downloads/FRD - Document Queue Management System V1.0 (1) 1.pdf",
+      "size": 348356,
+      "modified": "Thu Jul 10 18:32:03 2025",
+      "modified_timestamp": 1752152523.1876426,
+      "indexed": true,
+      "chunk_count": 21
+    },
+    "Candidate Information Form_Vivek Sharma (1).pdf": {
+      "path": "/home/user/Downloads/Candidate Information Form_Vivek Sharma (1).pdf",
+      "size": 235618,
+      "modified": "Wed Aug 13 17:00:24 2025",
+      "modified_timestamp": 1755084624.5687132,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "Vivek Resume' 2024.pdf": {
+      "path": "/home/user/Downloads/Vivek Resume' 2024.pdf",
+      "size": 128611,
+      "modified": "Mon Sep  9 18:05:36 2024",
+      "modified_timestamp": 1725885336.7304916,
+      "indexed": true,
+      "chunk_count": 5
+    },
+    "Proposal_AI-Driven Marketing Platform_SoftProdigy  (1).pdf": {
+      "path": "/home/user/Downloads/Proposal_AI-Driven Marketing Platform_SoftProdigy  (1).pdf",
+      "size": 1246715,
+      "modified": "Fri Jul  4 15:00:11 2025",
+      "modified_timestamp": 1751621411.6139915,
+      "indexed": true,
+      "chunk_count": 21
+    },
+    "Candidate Information Form_Vivek Sharma (1) (1).pdf": {
+      "path": "/home/user/Downloads/Candidate Information Form_Vivek Sharma (1) (1).pdf",
+      "size": 302276,
+      "modified": "Wed Aug 13 17:01:30 2025",
+      "modified_timestamp": 1755084690.0046387,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "paysliper-template-grid4.pdf": {
+      "path": "/home/user/Downloads/paysliper-template-grid4.pdf",
+      "size": 30142,
+      "modified": "Thu May 29 12:04:51 2025",
+      "modified_timestamp": 1748500491.6272442,
+      "indexed": true,
+      "chunk_count": 1
+    },
+    "Copy of JAX Spec Internal Review.pdf": {
+      "path": "/home/user/Downloads/Copy of JAX Spec Internal Review.pdf",
+      "size": 366320,
+      "modified": "Thu Feb 20 11:33:32 2025",
+      "modified_timestamp": 1740031412.8030875,
+      "indexed": true,
+      "chunk_count": 33
+    },
+    "Mockup_ (1).pdf": {
+      "path": "/home/user/Downloads/Mockup_ (1).pdf",
+      "size": 328728,
+      "modified": "Thu Jun 12 16:34:39 2025",
+      "modified_timestamp": 1749726279.7986367,
+      "indexed": true,
+      "chunk_count": 11
+    },
+    "Vivek (1).pdf": {
+      "path": "/home/user/Downloads/Vivek (1).pdf",
+      "size": 73246,
+      "modified": "Thu Nov 14 16:37:39 2024",
+      "modified_timestamp": 1731582459.9440813,
+      "indexed": true,
+      "chunk_count": 9
+    },
+    "addhaar.pdf": {
+      "path": "/home/user/Downloads/addhaar.pdf",
+      "size": 572680,
+      "modified": "Sun Jun  8 12:42:00 2025",
+      "modified_timestamp": 1749366720.4101171,
+      "indexed": true,
+      "chunk_count": 2
+    },
+    "Sushant_Resume.pdf": {
+      "path": "/home/user/Downloads/Sushant_Resume.pdf",
+      "size": 137172,
+      "modified": "Fri Jan 24 15:00:52 2025",
+      "modified_timestamp": 1737711052.1440475,
+      "indexed": true,
+      "chunk_count": 3
+    },
+    "BHDC_Medical_Store_Challenges.pdf": {
+      "path": "/home/user/Downloads/BHDC_Medical_Store_Challenges.pdf",
+      "size": 128336,
+      "modified": "Thu May  8 10:36:37 2025",
+      "modified_timestamp": 1746680797.8480804,
+      "indexed": true,
+      "chunk_count": 6
+    },
+    "JNUM_Project_Module_Summary.pdf": {
+      "path": "/home/user/Downloads/JNUM_Project_Module_Summary.pdf",
+      "size": 3337,
+      "modified": "Fri May 16 16:06:53 2025",
+      "modified_timestamp": 1747391813.8266382,
+      "indexed": true,
+      "chunk_count": 3
+    },
+    "dummy_financial_data.pdf": {
+      "path": "/home/user/Downloads/dummy_financial_data.pdf",
+      "size": 9055,
+      "modified": "Tue May 27 17:23:20 2025",
+      "modified_timestamp": 1748346800.1396527,
+      "indexed": true,
+      "chunk_count": 8
     }
   }
 }

@@ -1,7 +1,7 @@
 import os
 import streamlit as st
 from dotenv import load_dotenv
-from langchain_chroma import Chroma
+from langchain_pinecone import PineconeVectorStore
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain import hub
 from langchain.chains.combine_documents import create_stuff_documents_chain
@@ -251,13 +251,7 @@ def sync_folder_to_index(folder_path, chunk_size, chunk_overlap):
     new_files, modified_files, deleted_files = detect_changes(folder_path, metadata)
     
     embeddings = OpenAIEmbeddings()
-    # Create Chroma vector store with persistent directory
-    persist_directory = "chroma_db"
-    vectorstore = Chroma(
-        persist_directory=persist_directory,
-        embedding_function=embeddings,
-        collection_name=os.environ.get('INDEX_NAME', 'default-index')
-    )
+    vectorstore = PineconeVectorStore(index_name=os.environ['INDEX_NAME'], embedding=embeddings)
     
     processed_count = 0
     error_count = 0
@@ -306,11 +300,7 @@ def sync_folder_to_index(folder_path, chunk_size, chunk_overlap):
     # Remove deleted files from index
     for filename in deleted_files:
         try:
-            # For Chroma, we need to delete by metadata filter
-            # Get all documents with the specific source_file
-            results = vectorstore.get(where={"source_file": filename})
-            if results and results['ids']:
-                vectorstore.delete(ids=results['ids'])
+            vectorstore.delete(filter={"source_file": filename})
             del metadata["files"][filename]
         except Exception as e:
             st.error(f"Error removing {filename}: {str(e)}")
@@ -464,17 +454,8 @@ with st.sidebar:
                     # Remove button
                     if st.button("🗑️", key=f"del_{filename}", help=f"Remove {filename}"):
                         try:
-                            embeddings = OpenAIEmbeddings()
-                            persist_directory = "chroma_db"
-                            vectorstore = Chroma(
-                                persist_directory=persist_directory,
-                                embedding_function=embeddings,
-                                collection_name=os.environ.get('INDEX_NAME', 'default-index')
-                            )
-                            # Get all documents with the specific source_file
-                            results = vectorstore.get(where={"source_file": filename})
-                            if results and results['ids']:
-                                vectorstore.delete(ids=results['ids'])
+                            vectorstore = PineconeVectorStore(index_name=os.environ['INDEX_NAME'], embedding=OpenAIEmbeddings())
+                            vectorstore.delete(filter={"source_file": filename})
                             del metadata["files"][filename]
                             save_metadata(metadata)
                             st.success(f"✅ Removed {filename}")
@@ -530,15 +511,13 @@ with col2:
 # Run query
 if query:
     with st.spinner("🔍 Searching through your documents..."):
-        index_number = os.environ.get('INDEX_NAME', 'default-index')
+        index_number = os.environ['INDEX_NAME']
         
         # Vector DB setup
         embeddings = OpenAIEmbeddings()
-        persist_directory = "chroma_db"
-        vectorstore = Chroma(
-            persist_directory=persist_directory,
-            embedding_function=embeddings,
-            collection_name=index_number
+        vectorstore = PineconeVectorStore(
+            index_name=index_number,
+            embedding=embeddings
         )
 
         # Retrieval setup

@@ -4,6 +4,7 @@ Migration script to help transition from Pinecone to Chroma vector database.
 This script will help you migrate your existing data if needed.
 """
 
+import utils.session
 import os
 import sys
 from dotenv import load_dotenv

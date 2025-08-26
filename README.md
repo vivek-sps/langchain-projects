@@ -32,7 +32,7 @@ A Streamlit-based document Q&A application that automatically processes PDF file
 - **Folder Scanner**: Detects PDF files in configured directory
 - **Change Detector**: Identifies new, modified, and deleted files
 - **Document Processor**: Splits PDFs into searchable chunks
-- **Vector Store**: Chroma integration for local semantic search
+- **Vector Store**: Pinecone integration for semantic search
 - **Q&A Engine**: LangChain-based retrieval and answer generation
 
 ### **Data Flow**
@@ -41,33 +41,13 @@ A Streamlit-based document Q&A application that automatically processes PDF file
 Local PDF Folder → File Scanner → Change Detection → Processing → Vector Index → Q&A Interface
 ```
 
-## 🚀 Migration from Pinecone to Chroma
-
-This version uses **Chroma** as the vector database instead of Pinecone, providing:
-
-### **Benefits of Chroma**
-
-- **Local Storage**: No cloud costs or API limits
-- **Privacy**: All data stays on your local machine
-- **Speed**: Faster operations with local access
-- **Simplicity**: No API keys or cloud setup required
-- **Persistence**: Data is automatically saved to disk
-
-### **Migration Steps**
-
-If you're upgrading from a Pinecone version:
-
-1. Run the migration script: `python migrate_to_chroma.py`
-2. Install new dependencies: `pip install -r requirements.txt`
-3. Re-sync your documents (they'll be stored locally now)
-
 ## 🛠️ Installation & Setup
 
 ### **Prerequisites**
 
 - Python 3.8+
 - OpenAI API key
-- No cloud vector database required (uses local Chroma)
+- Pinecone API credentials
 
 ### **Environment Variables**
 
@@ -75,7 +55,9 @@ Create a `.env` file with:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
-INDEX_NAME=your_collection_name
+PINECONE_API_KEY=your_pinecone_api_key
+PINECONE_ENVIRONMENT=your_pinecone_environment
+INDEX_NAME=your_pinecone_index_name
 ```
 
 ### **Installation**
@@ -121,15 +103,13 @@ streamlit run chat.py
 
 ```
 docuTalker-streamlit/
-├── chat.py                    # Main Q&A interface
-├── config.py                  # Configuration settings
-├── requirements.txt           # Python dependencies
-├── migrate_to_chroma.py       # Migration helper script
-├── folder_metadata.json       # File tracking metadata
-├── chroma_db/                 # Local Chroma vector database
+├── chat.py                 # Main Q&A interface
+├── config.py              # Configuration settings
+├── folder_metadata.json   # File tracking metadata
+├── uploaded_files.txt     # Legacy file tracking
 ├── pages/
-│   ├── 01_your_data.py        # Folder management
-│   └── 02_youtube_data.py     # YouTube processing
+│   ├── 01_your_data.py    # Folder management
+│   └── 02_youtube_data.py # YouTube processing
 └── README.md
 ```
 
@@ -177,9 +157,9 @@ docuTalker-streamlit/
 
 **Indexing Issues**
 
-- Check local disk space for Chroma database
-- Verify file permissions for chroma_db directory
-- Ensure collection exists and is accessible
+- Verify Pinecone credentials
+- Check network connectivity
+- Ensure index exists and is accessible
 
 ### **Performance Tips**
 

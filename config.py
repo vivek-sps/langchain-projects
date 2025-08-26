@@ -17,7 +17,6 @@ DEFAULT_CHUNK_OVERLAP = 0
 # Vector Database
 INDEX_NAME = os.environ.get('INDEX_NAME', 'default-index')
 YOUTUBE_INDEX_NAME = 'youtube'
-CHROMA_PERSIST_DIRECTORY = "chroma_db"
 
 # File Processing
 SUPPORTED_PDF_EXTENSIONS = ['.pdf', '.PDF']
