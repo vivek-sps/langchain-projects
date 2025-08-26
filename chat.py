@@ -153,6 +153,26 @@ st.markdown("""
         border-left: 3px solid #17a2b8;
         font-size: 0.8rem;
     }
+    
+
+    
+    .upload-success {
+        background: #d4edda;
+        color: #155724;
+        padding: 0.5rem;
+        border-radius: 4px;
+        margin: 0.25rem 0;
+        border-left: 3px solid #28a745;
+    }
+    
+    .upload-error {
+        background: #f8d7da;
+        color: #721c24;
+        padding: 0.5rem;
+        border-radius: 4px;
+        margin: 0.25rem 0;
+        border-left: 3px solid #dc3545;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -328,9 +348,39 @@ def get_available_files():
     folder_files = list(metadata.get("files", {}).keys())
     return sorted(folder_files)
 
+def is_running_in_docker():
+    """Check if the application is running in a Docker container"""
+    return os.path.exists("/app/pdf_documents")
+
+def validate_pdf_file(uploaded_file):
+    """Validate uploaded PDF file"""
+    # Check file size (100MB limit)
+    max_size = 100 * 1024 * 1024  # 100MB in bytes
+    if uploaded_file.size > max_size:
+        return False, f"File size ({uploaded_file.size / (1024*1024):.1f}MB) exceeds 100MB limit"
+    
+    # Check if file is actually a PDF
+    if not uploaded_file.name.lower().endswith('.pdf'):
+        return False, "File must be a PDF"
+    
+    return True, "Valid PDF file"
+
 # Load metadata
 metadata = load_metadata()
-current_folder = metadata.get("folder_path", "")
+
+# Set folder path based on environment
+if is_running_in_docker():
+    current_folder = "/app/pdf_documents"
+else:
+    current_folder = "./pdf_documents"
+
+# Ensure folder exists
+os.makedirs(current_folder, exist_ok=True)
+
+# Update metadata with current folder
+metadata["folder_path"] = current_folder
+save_metadata(metadata)
+
 filename_options = get_available_files()
 
 # Sidebar - Document Management
@@ -341,36 +391,136 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
     
-    # Folder Configuration
+    # Show Docker mode indicator
+    if is_running_in_docker():
+        st.info("🐳 Running in Docker mode - Files uploaded to ./pdf_documents/ folder")
+    else:
+        st.info("💻 Running in local mode - Files uploaded to ./pdf_documents/ folder")
+    
+    # File Upload Section
     st.markdown("""
     <div class="sidebar-config">
-        <h4>📂 Folder Configuration</h4>
+        <h4>📤 File Upload</h4>
     </div>
     """, unsafe_allow_html=True)
     
-    # Initialize session state for folder path
-    if 'pdf_folder_path' not in st.session_state:
-        st.session_state.pdf_folder_path = ""
-    
-    # Folder path input
-    folder_path = st.text_input(
-        "PDF Folder Path:", 
-        value=current_folder or st.session_state.pdf_folder_path,
-        placeholder="/path/to/pdfs",
-        help="Enter the full path to your PDF documents folder"
+    # File uploader
+    uploaded_files = st.file_uploader(
+        "Upload PDF files",
+        type=['pdf'],
+        accept_multiple_files=True,
+        help="Upload PDF files to be processed and indexed"
     )
     
-    # Save folder path
-    if folder_path and folder_path != st.session_state.pdf_folder_path:
-        st.session_state.pdf_folder_path = folder_path
+    # Process uploaded files
+    if uploaded_files:
+        upload_folder = current_folder
         
-        # Also save to metadata file
-        metadata = load_metadata()
-        metadata["folder_path"] = folder_path
-        save_metadata(metadata)
+        uploaded_count = 0
+        error_count = 0
         
-        st.success(f"✅ Folder saved")
-        st.rerun()
+        # Show upload progress
+        progress_bar = st.progress(0)
+        status_text = st.empty()
+        
+        for i, uploaded_file in enumerate(uploaded_files):
+            status_text.text(f"Processing {uploaded_file.name}...")
+            
+            # Validate file first
+            is_valid, validation_message = validate_pdf_file(uploaded_file)
+            
+            if not is_valid:
+                error_count += 1
+                st.markdown(f"""
+                <div class="upload-error">
+                    ❌ {uploaded_file.name}: {validation_message}
+                </div>
+                """, unsafe_allow_html=True)
+                continue
+            
+            try:
+                # Create file path
+                file_path = os.path.join(upload_folder, uploaded_file.name)
+                
+                # Check if file already exists
+                if os.path.exists(file_path):
+                    st.markdown(f"""
+                    <div class="upload-error">
+                    ⚠️ {uploaded_file.name}: File already exists (skipping)
+                    </div>
+                    """, unsafe_allow_html=True)
+                    continue
+                
+                # Save uploaded file
+                with open(file_path, "wb") as f:
+                    f.write(uploaded_file.getbuffer())
+                
+                uploaded_count += 1
+                st.markdown(f"""
+                <div class="upload-success">
+                    ✅ Uploaded: {uploaded_file.name} ({(uploaded_file.size / (1024*1024)):.1f}MB)
+                </div>
+                """, unsafe_allow_html=True)
+                
+            except Exception as e:
+                error_count += 1
+                st.markdown(f"""
+                <div class="upload-error">
+                    ❌ Error uploading {uploaded_file.name}: {str(e)}
+                </div>
+                """, unsafe_allow_html=True)
+            
+            # Update progress
+            progress_bar.progress((i + 1) / len(uploaded_files))
+        
+        progress_bar.empty()
+        status_text.empty()
+        
+        if uploaded_count > 0:
+            st.markdown(f"""
+            <div class="sidebar-stats">
+                <strong>📁 Upload Summary</strong><br>
+                ✅ {uploaded_count} files uploaded successfully<br>
+                {f"❌ {error_count} errors" if error_count > 0 else ""}<br>
+                <small>Location: {upload_folder}</small>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            # # Auto-sync after upload
+            # if st.button("🔄 Auto-sync uploaded files", type="secondary"):
+            #     with st.spinner("🔄 Processing uploaded files..."):
+            #         processed, errors, deleted = sync_folder_to_index(
+            #             upload_folder, 
+            #             int(chunk_size), 
+            #             int(chunk_overlap)
+            #         )
+                
+            #     # Show results
+            #     if processed > 0:
+            #         st.success(f"✅ {processed} files processed")
+            #     if errors > 0:
+            #         st.warning(f"⚠️ {errors} errors")
+                
+            #     st.rerun()
+    
+    # Show current files in upload directory
+    with st.expander("📁 Current Files in Directory", expanded=False):
+        try:
+            files = [f for f in os.listdir(current_folder) if f.lower().endswith('.pdf')]
+            if files:
+                for file in sorted(files):
+                    file_path = os.path.join(current_folder, file)
+                    file_size = os.path.getsize(file_path) / (1024 * 1024)  # MB
+                    st.markdown(f"""
+                    <div class="file-item">
+                        <strong>📄 {file}</strong><br>
+                        <small>{file_size:.1f}MB</small>
+                    </div>
+                    """, unsafe_allow_html=True)
+            else:
+                st.info("No PDF files found in directory")
+        except Exception as e:
+            st.error(f"Error reading directory: {str(e)}")
     
     # Advanced Configuration
     with st.expander('⚙️ Advanced Config', expanded=False):
@@ -378,27 +528,23 @@ with st.sidebar:
         chunk_overlap = st.text_input("Chunk Overlap:", value="0", help="Overlap between chunks")
     
     # Sync Button
-    if current_folder:
-        if st.button("🔄 Sync Folder", type="primary", help="Process all PDF files"):
-            if os.path.exists(current_folder):
-                with st.spinner("🔄 Syncing..."):
-                    processed, errors, deleted = sync_folder_to_index(
-                        current_folder, 
-                        int(chunk_size), 
-                        int(chunk_overlap)
-                    )
-                
-                # Show results
-                if processed > 0:
-                    st.success(f"✅ {processed} files processed")
-                if errors > 0:
-                    st.warning(f"⚠️ {errors} errors")
-                if deleted > 0:
-                    st.info(f"🗑️ {deleted} removed")
-                
-                st.rerun()
-            else:
-                st.error("❌ Folder not found!")
+    if st.button("🔄 Sync Folder", type="primary", help="Process all PDF files in the documents folder"):
+        with st.spinner("🔄 Syncing..."):
+            processed, errors, deleted = sync_folder_to_index(
+                current_folder, 
+                int(chunk_size), 
+                int(chunk_overlap)
+            )
+        
+        # Show results
+        if processed > 0:
+            st.success(f"✅ {processed} files processed")
+        if errors > 0:
+            st.warning(f"⚠️ {errors} errors")
+        if deleted > 0:
+            st.info(f"🗑️ {deleted} removed")
+        
+        st.rerun()
     
     # Document Statistics
     st.markdown("""
