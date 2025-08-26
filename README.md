@@ -19,6 +19,13 @@ A Streamlit-based document Q&A application that automatically processes PDF file
 - **Progress Tracking**: Real-time upload progress and status
 - **Duplicate Detection**: Prevents overwriting existing files
 
+### 🤖 **Model Configuration**
+
+- **Mode Toggle**: Switch between online and offline modes
+- **Automatic Fallback**: Falls back to alternative models if primary fails
+- **Model Status**: Real-time status monitoring for Ollama
+- **Flexible Configuration**: Easy model switching and configuration
+
 ### 🔍 **Advanced Q&A**
 
 - **Natural Language Queries**: Ask questions in plain English
@@ -60,6 +67,23 @@ This version uses **Chroma** as the vector database instead of Pinecone, providi
 - **Speed**: Faster operations with local access
 - **Simplicity**: No API keys or cloud setup required
 - **Persistence**: Data is automatically saved to disk
+
+## 🖥️ Offline Mode Support
+
+DocuTalker now supports **complete offline operation** using local models:
+
+### **Offline Components**
+
+- **Embeddings**: `sentence-transformers` (all-MiniLM-L6-v2) - 80MB, fast
+- **LLM**: Ollama with Llama2/Mistral - 3-7GB, good quality
+- **Vector DB**: Chroma (already local)
+
+### **Benefits of Offline Mode**
+
+- ✅ **Complete Privacy**: No data leaves your machine
+- ✅ **No API Costs**: Zero ongoing costs
+- ✅ **Works Offline**: No internet required after setup
+- ✅ **Full Control**: Complete ownership of your AI pipeline
 
 ### **Migration Steps**
 
@@ -106,6 +130,19 @@ nano .env
 
 # Run deployment script
 ./deploy.sh
+```
+
+#### **Option 3: Offline Mode Setup**
+
+```bash
+# Run offline mode setup script
+python setup_offline.py
+
+# Or manually:
+# 1. Install Ollama: https://ollama.ai
+# 2. Start Ollama: ollama serve
+# 3. Download model: ollama pull llama2
+# 4. Set OFFLINE_MODE=true in .env
 ```
 
 ### **Running the Application**

@@ -27,6 +27,10 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
+RUN pip install langchain-ollama
+
+RUN pip install sentence-transformers
+
 # Copy application code
 COPY . .
 

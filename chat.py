@@ -2,12 +2,11 @@ import os
 import streamlit as st
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain import hub
 from langchain.chains.combine_documents import create_stuff_documents_chain
 from langchain.chains.retrieval import create_retrieval_chain
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import CharacterTextSplitter
+from model_manager import ModelManager
 import json
 import time
 
@@ -270,7 +269,9 @@ def sync_folder_to_index(folder_path, chunk_size, chunk_overlap):
     # Detect changes
     new_files, modified_files, deleted_files = detect_changes(folder_path, metadata)
     
-    embeddings = OpenAIEmbeddings()
+    # Initialize models using model manager
+    embeddings, llm, retrieval_prompt = model_manager.initialize_models()
+    
     # Create Chroma vector store with persistent directory
     persist_directory = "chroma_db"
     vectorstore = Chroma(
@@ -383,6 +384,13 @@ save_metadata(metadata)
 
 filename_options = get_available_files()
 
+# Initialize model manager
+@st.cache_resource
+def get_model_manager():
+    return ModelManager()
+
+model_manager = get_model_manager()
+
 # Sidebar - Document Management
 with st.sidebar:
     st.markdown("""
@@ -390,6 +398,32 @@ with st.sidebar:
         <h3>📁 Document Management</h3>
     </div>
     """, unsafe_allow_html=True)
+    
+    # Model Configuration Section
+    st.markdown("""
+    <div class="sidebar-config">
+        <h4>🤖 Model Configuration</h4>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Mode toggle
+    offline_mode = st.toggle(
+        "🖥️ Offline Mode", 
+        value=model_manager.offline_mode,
+        help="Enable offline mode to use local models (Ollama + sentence-transformers)"
+    )
+    
+    # Show current mode info
+    mode_info = model_manager.get_mode_info()
+    st.info(mode_info)
+    
+    # Check Ollama status if in offline mode
+    if offline_mode:
+        if model_manager.check_ollama_status():
+            st.success("✅ Ollama is running")
+        else:
+            st.error("❌ Ollama is not running. Please start Ollama to use offline mode.")
+            st.info("💡 Install and start Ollama: https://ollama.ai")
     
     # Show Docker mode indicator
     if is_running_in_docker():
@@ -610,7 +644,8 @@ with st.sidebar:
                     # Remove button
                     if st.button("🗑️", key=f"del_{filename}", help=f"Remove {filename}"):
                         try:
-                            embeddings = OpenAIEmbeddings()
+                            # Initialize models using model manager
+                            embeddings, llm, retrieval_prompt = model_manager.initialize_models()
                             persist_directory = "chroma_db"
                             vectorstore = Chroma(
                                 persist_directory=persist_directory,
@@ -678,8 +713,10 @@ if query:
     with st.spinner("🔍 Searching through your documents..."):
         index_number = os.environ.get('INDEX_NAME', 'default-index')
         
+        # Initialize models using model manager
+        embeddings, llm, retrieval_prompt = model_manager.initialize_models()
+        
         # Vector DB setup
-        embeddings = OpenAIEmbeddings()
         persist_directory = "chroma_db"
         vectorstore = Chroma(
             persist_directory=persist_directory,
@@ -688,8 +725,7 @@ if query:
         )
 
         # Retrieval setup
-        retrieval_prompt = hub.pull("langchain-ai/retrieval-qa-chat")
-        combine_docs_chain = create_stuff_documents_chain(ChatOpenAI(), retrieval_prompt)
+        combine_docs_chain = create_stuff_documents_chain(llm, retrieval_prompt)
 
         # Use filter only if filename is provided
         search_kwargs = {}

@@ -19,6 +19,16 @@ INDEX_NAME = os.environ.get('INDEX_NAME', 'default-index')
 YOUTUBE_INDEX_NAME = 'youtube'
 CHROMA_PERSIST_DIRECTORY = "chroma_db"
 
+# Offline Mode Configuration
+OFFLINE_MODE = os.environ.get('OFFLINE_MODE', 'false').lower() == 'true'
+
+# Model Configuration
+DEFAULT_EMBEDDING_MODEL = "all-MiniLM-L6-v2"  # sentence-transformers model
+DEFAULT_LLM_MODEL = "llama2"  # Ollama model name
+
+# OpenAI Configuration (for online mode)
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
+
 # File Processing
 SUPPORTED_PDF_EXTENSIONS = ['.pdf', '.PDF']
 MAX_FILE_SIZE_MB = 100  # 100MB limit

@@ -9,6 +9,7 @@ services:
     environment:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - INDEX_NAME=${INDEX_NAME:-default-index}
+      - OFFLINE_MODE=${OFFLINE_MODE:-false}
     volumes:
       # Mount PDF documents folder (read-write for uploads)
       - ./pdf_documents:/app/pdf_documents
